@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEasy </title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;background:#f5f7fb;color:#111827}
+.topbar{background:#08152f;color:#fff;padding:10px 40px;display:flex;justify-content:space-between}
+.nav{background:#fff;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.logo{font-size:32px;font-weight:700;color:#2563eb}
+.hero{margin:30px auto;width:92%;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#071b46,#0a49c9);color:#fff;padding:70px 60px}
+.hero h1{font-size:56px;margin-bottom:15px}
+.hero p{font-size:20px;max-width:600px}
+.btn{display:inline-block;margin-top:25px;background:#2563eb;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none}
+.categories,.products{width:92%;margin:40px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:25px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.footer{background:#08152f;color:#fff;padding:40px;text-align:center;margin-top:50px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="logo">ShopEasy</div><div>Home | Shop | Contact</div></div>
+<section class="hero">
+<h1>Upgrade Your Tech Lifestyle</h1>
+<p>Discover premium electronics, laptops, smartphones, accessories and smart devices at unbeatable prices.</p>
+<a href="#" class="btn">Shop Now</a>
+</section>
+<section class="categories">
+<h2 style="margin-bottom:20px">Popular Categories</h2>
+<div class="grid">
+<div class="card">📱 Smartphones</div>
+<div class="card">💻 Laptops</div>
+<div class="card">🎧 Audio</div>
+<div class="card">⌚ Smart Watches</div>
+</div>
+</section>
+<section class="products">
+<h2 style="margin-bottom:20px">Featured Products</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><h3>iPhone</h3></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"><h3>Laptop</h3></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"><h3>Headphones</h3></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600"><h3>Smart Watch</h3></div>
+</div>
+</section>
+<!-- ============================================================
+  ShopEasy Chat Widget — Text + Voice
+  Yeh poora block apni website ke </body> tag se pehle paste karein.
+  Sirf WEBHOOK_URL line update karna hai (neeche CONFIG mein).
+============================================================ -->
+<style>
+  :root{
+    --se-bg:#0E1B12;
+    --se-panel:#FFFFFF;
+    --se-accent:#2F6B4F;
+    --se-accent-light:#E8F3EC;
+    --se-text:#1A2420;
+    --se-muted:#6B7A72;
+    --se-bubble-user:#2F6B4F;
+    --se-bubble-bot:#F1F5F2;
+    --se-radius:18px;
+    --se-font: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  #se-launcher{
+    position:fixed; bottom:24px; right:24px; z-index:99999;
+    width:60px; height:60px; border-radius:50%;
+    background:var(--se-accent); color:#fff; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(47,107,79,0.35);
+    transition:transform .2s ease;
+  }
+  #se-launcher:hover{ transform:scale(1.06); }
+  #se-launcher svg{ width:26px; height:26px; }
+
+  #se-chat-window{
+    position:fixed; bottom:96px; right:24px; z-index:99999;
+    width:360px; max-width:92vw; height:520px; max-height:75vh;
+    background:var(--se-panel); border-radius:var(--se-radius);
+    box-shadow:0 16px 48px rgba(0,0,0,0.2);
+    display:none; flex-direction:column; overflow:hidden;
+    font-family:var(--se-font); color:var(--se-text);
+  }
+  #se-chat-window.se-open{ display:flex; }
+
+  #se-header{
+    background:var(--se-bg); color:#fff; padding:16px 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  #se-header .se-dot{ width:8px; height:8px; border-radius:50%; background:#5FE39A; }
+  #se-header-text{ display:flex; flex-direction:column; line-height:1.2; }
+  #se-header-text strong{ font-size:14.5px; }
+  #se-header-text span{ font-size:11.5px; color:#B9C9BF; }
+  #se-close{ margin-left:auto; background:none; border:none; color:#B9C9BF; cursor:pointer; font-size:18px; }
+
+  #se-messages{
+    flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;
+    background:var(--se-panel);
+  }
+  .se-msg{ max-width:80%; padding:10px 13px; border-radius:14px; font-size:13.5px; line-height:1.45; word-wrap:break-word; }
+  .se-msg.se-user{ align-self:flex-end; background:var(--se-bubble-user); color:#fff; border-bottom-right-radius:4px; }
+  .se-msg.se-bot{ align-self:flex-start; background:var(--se-bubble-bot); color:var(--se-text); border-bottom-left-radius:4px; }
+  .se-msg audio{ margin-top:6px; width:200px; height:30px; }
+
+  .se-typing{ align-self:flex-start; display:flex; gap:4px; padding:10px 13px; background:var(--se-bubble-bot); border-radius:14px; }
+  .se-typing span{ width:6px; height:6px; border-radius:50%; background:var(--se-muted); animation:se-bounce 1.2s infinite; }
+  .se-typing span:nth-child(2){ animation-delay:.15s; }
+  .se-typing span:nth-child(3){ animation-delay:.3s; }
+  @keyframes se-bounce{ 0%,60%,100%{ transform:translateY(0); opacity:.5; } 30%{ transform:translateY(-4px); opacity:1; } }
+
+  #se-input-row{
+    display:flex; align-items:center; gap:8px; padding:10px 12px;
+    border-top:1px solid #ECEFED; background:#fff;
+  }
+  #se-text-input{
+    flex:1; border:1px solid #DCE3DF; border-radius:20px; padding:9px 14px;
+    font-size:13.5px; outline:none; font-family:var(--se-font);
+  }
+  #se-text-input:focus{ border-color:var(--se-accent); }
+
+  .se-icon-btn{
+    width:36px; height:36px; border-radius:50%; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    background:var(--se-accent-light); color:var(--se-accent); transition:.15s ease;
+  }
+  .se-icon-btn svg{ width:17px; height:17px; }
+  .se-icon-btn:hover{ background:#D9ECE1; }
+  #se-send-btn{ background:var(--se-accent); color:#fff; }
+  #se-send-btn:hover{ background:#26573F; }
+  #se-mic-btn.se-recording{ background:#E04848; color:#fff; animation:se-pulse 1s infinite; }
+  @keyframes se-pulse{ 0%{ box-shadow:0 0 0 0 rgba(224,72,72,.5); } 100%{ box-shadow:0 0 0 10px rgba(224,72,72,0); } }
+
+  #se-status{ font-size:11px; color:var(--se-muted); text-align:center; padding:2px 0 6px; min-height:14px; }
+
+  @media (max-width:480px){
+    #se-chat-window{ right:10px; bottom:86px; width:94vw; }
+    #se-launcher{ right:16px; bottom:16px; }
+  }
+</style>
+
+<button id="se-launcher" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</button>
+
+<div id="se-chat-window">
+  <div id="se-header">
+    <span class="se-dot"></span>
+    <div id="se-header-text">
+      <strong>ShopEasy Assistant</strong>
+      <span>Online — type or speak your question</span>
+    </div>
+    <button id="se-close" aria-label="Close chat">&#10005;</button>
+  </div>
+
+  <div id="se-messages"></div>
+  <div id="se-status"></div>
+
+  <div id="se-input-row">
+    <button class="se-icon-btn" id="se-mic-btn" aria-label="Voice message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <input type="text" id="se-text-input" placeholder="Type your message..." />
+    <button class="se-icon-btn" id="se-send-btn" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ===================== CONFIG =====================
+  const CONFIG = {
+    WEBHOOK_URL: "https://haseeb028.app.n8n.cloud/webhook/ecommerce-chatbot", // <-- apna n8n Production Webhook URL yahan dalein
+    WELCOME_MESSAGE: "Hi! I'm the ShopEasy assistant. You can type or tap the mic to ask a question by voice. How can I help you?"
+  };
+  // ====================================================
+
+  const sessionId = "se_" + Math.random().toString(36).slice(2) + "_" + Date.now();
+
+  const launcher = document.getElementById('se-launcher');
+  const chatWindow = document.getElementById('se-chat-window');
+  const closeBtn = document.getElementById('se-close');
+  const messagesEl = document.getElementById('se-messages');
+  const textInput = document.getElementById('se-text-input');
+  const sendBtn = document.getElementById('se-send-btn');
+  const micBtn = document.getElementById('se-mic-btn');
+  const statusEl = document.getElementById('se-status');
+
+  let opened = false;
+  let mediaRecorder, audioChunks = [], isRecording = false;
+
+  launcher.addEventListener('click', () => {
+    opened = !opened;
+    chatWindow.classList.toggle('se-open', opened);
+    if (opened && messagesEl.children.length === 0) {
+      addMessage(CONFIG.WELCOME_MESSAGE, 'bot');
+    }
+  });
+  closeBtn.addEventListener('click', () => {
+    opened = false;
+    chatWindow.classList.remove('se-open');
+  });
+
+  function addMessage(text, sender, audioBase64) {
+    const div = document.createElement('div');
+    div.className = 'se-msg se-' + sender;
+    div.textContent = text;
+    if (audioBase64) {
+      const audio = document.createElement('audio');
+      audio.controls = true;
+      audio.src = "data:audio/wav;base64," + audioBase64;
+      div.appendChild(document.createElement('br'));
+      div.appendChild(audio);
+    }
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return div;
+  }
+
+  function showTyping() {
+    const t = document.createElement('div');
+    t.className = 'se-typing';
+    t.id = 'se-typing-indicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    messagesEl.appendChild(t);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function hideTyping() {
+    const t = document.getElementById('se-typing-indicator');
+    if (t) t.remove();
+  }
+
+  async function sendText(message) {
+    if (!message.trim()) return;
+    addMessage(message, 'user');
+    textInput.value = '';
+    showTyping();
+    try {
+      const res = await fetch(CONFIG.WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'text', message: message, sessionId: sessionId })
+      });
+      const data = await res.json();
+      hideTyping();
+      addMessage(data.reply_text || "Sorry, I could not get a response.", 'bot', data.reply_audio_base64);
+    } catch (e) {
+      hideTyping();
+      addMessage("Connection error. Please try again.", 'bot');
+    }
+  }
+
+  async function sendAudio(blob) {
+    showTyping();
+    statusEl.textContent = '';
+    const reader = new FileReader();
+    reader.onloadend = async () => {
+      const base64Audio = reader.result.split(',')[1];
+      try {
+        const res = await fetch(CONFIG.WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'audio', audio_base64: base64Audio, sessionId: sessionId })
+        });
+        const data = await res.json();
+        hideTyping();
+        addMessage(data.reply_text || "Sorry, I could not get a response.", 'bot', data.reply_audio_base64);
+      } catch (e) {
+        hideTyping();
+        addMessage("Connection error. Please try again.", 'bot');
+      }
+    };
+    reader.readAsDataURL(blob);
+  }
+
+  sendBtn.addEventListener('click', () => sendText(textInput.value));
+  textInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendText(textInput.value); });
+
+  micBtn.addEventListener('click', async () => {
+    if (!isRecording) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          sendAudio(blob);
+          stream.getTracks().forEach(track => track.stop());
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        micBtn.classList.add('se-recording');
+        statusEl.textContent = 'Listening... tap again to stop';
+      } catch (err) {
+        statusEl.textContent = 'Microphone access denied.';
+      }
+    } else {
+      mediaRecorder.stop();
+      isRecording = false;
+      micBtn.classList.remove('se-recording');
+      statusEl.textContent = '';
+    }
+  });
+})();
+</script>
+</body></html>
